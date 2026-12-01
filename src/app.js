@@ -25,15 +25,36 @@
   const CATEGORIES = [
     { id: "all", label: "Tümü" },
     { id: "fav", label: "★ Favoriler" },
-    { id: "pop", label: "Pop", tags: ["pop"] },
-    { id: "turku", label: "Türkü / Halk", tags: ["türkü", "turku", "halk", "folk"] },
-    { id: "arabesk", label: "Arabesk", tags: ["arabesk", "arabesque", "damar"] },
-    { id: "rock", label: "Rock", tags: ["rock", "metal", "alternative"] },
-    { id: "slow", label: "Slow", tags: ["slow", "love", "romantic", "easy listening"] },
-    { id: "sanat", label: "Türk Sanat / Klasik", tags: ["sanat", "classical", "klasik", "tsm", "classic"] },
-    { id: "haber", label: "Haber / Spor", tags: ["news", "haber", "talk", "sport", "spor"] },
-    { id: "dini", label: "Dini", tags: ["religious", "islam", "dini", "ilahi", "quran", "kuran"] },
-    { id: "jazz", label: "Jazz / Elektronik", tags: ["jazz", "electronic", "dance", "house", "lounge", "chill"] },
+    // tag: Radio Browser etiketlerine, name: istasyon adına uygulanır. İkisi de fold() edilmiş
+    // (küçük harf, Türkçe karakterler ASCII'ye çevrilmiş) metinde çalışır. Kelime sınırları
+    // önemli: "turku" Turkuvaz'ı, "classic" classic rock'ı yakalamamalı.
+    { id: "pop", label: "Pop",
+      tag: /\bpop\b/,
+      name: /pop|\b(metro fm|super ?(fm|2)|best fm|power ?turk|power fm|number ?one|fenomen|show radyo|trt fm|virgin|alem fm|kiss turk|genc ?kral)(?!.*(slow|akustik|dans|dance|love|rock))/ },
+    { id: "turku", label: "Türkü / Halk",
+      tag: /turku(?![va])|\bhalk\b|folk|\bthm\b|oyun havasi|yoresel|deyis|baglama/,
+      name: /turku(?![va])|deyis|cem radyo|pir yolu|memleketim|karadeniz|seymen|yoresel/ },
+    { id: "arabesk", label: "Arabesk",
+      tag: /arabesk|arabsk|arabesque|fantazi|fantezi|damar/,
+      name: /arabesk|damar|tatlises|ferdi|muslum/ },
+    { id: "rock", label: "Rock",
+      tag: /rock|metal|\balternative\b|punk|grunge/,
+      name: /rock|eksen|metal/ },
+    { id: "slow", label: "Slow",
+      tag: /\bslow\b|romantic|\blove\b|easy listening|ballad|akustik|acoustic|acustic/,
+      name: /slow|\blove\b|romantik|akustik|\bjoy ?turk(?! rock)|^joy fm$/ },
+    { id: "sanat", label: "Türk Sanat / Klasik",
+      tag: /\bsanat\b|\btsm\b|fasil|nagme|klasik|(^|,)classic(al)?(,|$)|\bopera\b/,
+      name: /sanat|klasik|classic(?!.*(rock|hit))|nagme|fasil|meyhane/ },
+    { id: "haber", label: "Haber / Spor",
+      tag: /\bnews\b|haber|\bsports?\b|\bspor\b|ekonomi|finance|trafik|traffic/,
+      name: /haber|news|\bspor|aspor|trafik|trt radyo 1\b|bloomberg/ },
+    { id: "dini", label: "Dini",
+      tag: /islam|religio|\bdini\b|ilahi|quran|kur.?an|\bmeal\b|hatim|tasavvuf|devotional/,
+      name: /ilahi|kur.?an|quran|\bmeal|diyanet|semerkand|lalegul|hatim|mekke/ },
+    { id: "jazz", label: "Jazz / Elektronik",
+      tag: /jazz|electronic|elektronik|\bdance\b|house|lounge|chill|techno|trance|\bedm\b|\bclub|ambient|downtempo|lo-?fi|drum and bass|disco/,
+      name: /jazz|dance|\bdans\b|house|lounge|chill|electronic|elektronik|club/ },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -120,12 +141,37 @@
     return out;
   }
 
+  // Kategori eşleştirmesi için: Türkçe küçük harf + ASCII'ye katlama ("İLAHİ", "ILAHI", "ilahi" aynı olur)
+  const FOLD = { ı: "i", ş: "s", ğ: "g", ç: "c", ö: "o", ü: "u", â: "a", î: "i", û: "u" };
+  const fold = (s) => norm(s).replace(/[ışğçöüâîû]/g, (ch) => FOLD[ch]).replace(/\s+/g, " ").trim();
+
+  // Radio Browser'daki toplu eklenmiş kayıtlarda anlamsız "classical" etiketi yaygın
+  // (ör. yalnızca "classical" ya da "islamic، classical"); bu durumda etiket yok sayılır.
+  // "local news" de müzik radyolarını Haber'e taşımasın.
+  function cleanTags(raw) {
+    let tags = fold((raw || "").replace(/،/g, ",")).split(",").map((t) => t.trim()).filter(Boolean);
+    tags = tags.filter((t) => t !== "local news");
+    if (tags.length && tags.every((t) => t === "classical" || t === "islamic")) {
+      tags = tags.filter((t) => t !== "classical");
+    }
+    return tags.join(",");
+  }
+
+  function categoriesOf(s) {
+    const n = fold(s.name), t = cleanTags(s.tags);
+    const out = new Set();
+    for (const c of CATEGORIES) {
+      if (c.tag && (c.tag.test(t) || c.name.test(n))) out.add(c.id);
+    }
+    return out;
+  }
+
   // Arama / kategori bilgisini bir kez hesapla
   function prepare(list) {
     for (const s of list) {
       const n = norm(s.name), t = norm(s.tags), st = norm(s.state);
       s._search = `${n} ${t} ${st}`;
-      s._cats = new Set(CATEGORIES.filter((c) => c.tags && c.tags.some((tag) => t.includes(tag) || n.includes(tag))).map((c) => c.id));
+      s._cats = categoriesOf(s);
     }
     return list;
   }
