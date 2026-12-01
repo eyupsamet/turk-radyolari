@@ -19,7 +19,6 @@ En son sürüm: **[Releases sayfası](https://github.com/eyupsamet/turk-radyolar
 - Boşluk tuşu ile çal/durdur, klavyedeki medya tuşları
 - Tepside (macOS menü çubuğu / Windows bildirim alanı) arka planda çalışma: pencere kapatılınca radyo
   çalmaya devam eder; tepsi menüsünden çalan radyo, Çal/Durdur, Pencereyi Göster ve Çıkış
-- Pastel tema: [coolors paleti](https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff)
 
 ## Performans
 - Tüm API aynalarına paralel istek; ilk yanıt kullanılır, diğerleri iptal edilir
