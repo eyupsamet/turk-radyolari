@@ -15,5 +15,10 @@
         "resizable": true
       }
     ]
+  },
+  "bundle": {
+    "targets": [
+      "nsis"
+    ]
   }
 }

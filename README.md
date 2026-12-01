@@ -10,7 +10,7 @@ her açılışta güncel olarak çekilir (yaklaşık 700+ çalışan istasyon). 
 En son sürüm: **[Releases sayfası](https://github.com/eyupsamet/turk-radyolari/releases/latest)**
 
 - **macOS** (Apple Silicon ve Intel): `.dmg` dosyasını indirip uygulamayı Uygulamalar klasörüne sürükleyin.
-- **Windows 10/11**: `*-setup.exe` dosyasını indirip çalıştırın (alternatif: `.msi`).
+- **Windows 10/11**: `*-setup.exe` dosyasını indirip çalıştırın.
 
 ## Özellikler
 - Arama, kategoriler (Pop, Türkü, Arabesk, Rock, Slow, Sanat, Haber, Dini, Jazz…)
@@ -52,7 +52,7 @@ npm run build    # kurulum paketini üret
 
 Çıktılar:
 - macOS: `src-tauri/target/release/bundle/macos/Türk Radyoları.app` ve `bundle/dmg/*.dmg`
-- Windows: `src-tauri/target/release/bundle/nsis/*-setup.exe` ve `bundle/msi/*.msi`
+- Windows: `src-tauri/target/release/bundle/nsis/*-setup.exe`
 
 Windows paketi Windows üzerinde derlenmelidir. `v1.0.1` gibi bir etiket gönderildiğinde
 `.github/workflows/build.yml` hem macOS (universal) hem Windows paketlerini derleyip GitHub Releases'e yükler.

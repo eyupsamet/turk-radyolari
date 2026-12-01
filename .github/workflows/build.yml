@@ -41,7 +41,7 @@ jobs:
           releaseBody: |
             ## İndir
             - **macOS** (Apple Silicon + Intel): `.dmg` dosyası
-            - **Windows**: `*-setup.exe` (önerilen) veya `.msi`
+            - **Windows**: `*-setup.exe` kurulum dosyası
 
             Uygulama imzasızdır. macOS'ta ilk açılışta uygulamaya sağ tıklayıp **Aç** deyin
             (gerekirse Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç").
