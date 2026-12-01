@@ -1,0 +1,15 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme çıktıları (GitHub'a gönderilmez)
+src-tauri/target/
+src-tauri/gen/
+dist/
+*.dmg
+*.app
+*.exe
+*.msi
+
+# Sistem / editör
+.DS_Store
+.claude/

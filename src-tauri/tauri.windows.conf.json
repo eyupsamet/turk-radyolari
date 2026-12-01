@@ -1,0 +1,19 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Türk Radyoları",
+        "width": 1000,
+        "height": 720,
+        "minWidth": 480,
+        "minHeight": 420,
+        "backgroundColor": "#bde0fe",
+        "theme": "Light",
+        "decorations": false,
+        "shadow": true,
+        "resizable": true
+      }
+    ]
+  }
+}

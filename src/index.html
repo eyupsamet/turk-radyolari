@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Türk Radyoları</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Platforma göre pencere çerçevesi düzeni (CSS: .mac / .windows)
+    document.documentElement.classList.add(/Windows/i.test(navigator.userAgent) ? "windows" : /Mac/i.test(navigator.userAgent) ? "mac" : "other");
+  </script>
+</head>
+<body>
+  <header class="top" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <span class="logo" aria-hidden="true" data-tauri-drag-region>📻</span>
+      <div data-tauri-drag-region>
+        <h1 data-tauri-drag-region>Türk Radyoları</h1>
+        <p class="sub" id="count" data-tauri-drag-region>İstasyonlar yükleniyor…</p>
+      </div>
+    </div>
+    <input id="search" type="search" placeholder="Radyo ara… (ör. Kral, Joy, TRT)" autocomplete="off" />
+    <div class="win-controls" aria-label="Pencere">
+      <button id="win-min" title="Simge durumuna küçült" aria-label="Küçült">
+        <svg viewBox="0 0 10 10"><path d="M1 5h8" /></svg>
+      </button>
+      <button id="win-max" title="Ekranı kapla" aria-label="Ekranı kapla">
+        <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1" /></svg>
+      </button>
+      <button id="win-close" class="close" title="Tepsiye gizle" aria-label="Kapat">
+        <svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Kategoriler"></nav>
+
+  <main>
+    <ul class="grid" id="list" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden>Sonuç bulunamadı.</p>
+  </main>
+
+  <footer class="player" id="player">
+    <img id="p-logo" class="p-logo" alt="" />
+    <div class="p-info">
+      <div class="p-name" id="p-name">Bir radyo seçin</div>
+      <div class="p-status" id="p-status">—</div>
+    </div>
+    <button class="p-btn" id="p-fav" title="Favorilere ekle" aria-label="Favorilere ekle">☆</button>
+    <button class="p-btn play" id="p-play" title="Çal / Durdur" aria-label="Çal / Durdur" disabled>▶</button>
+    <input id="p-vol" class="p-vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Ses" />
+  </footer>
+
+  <audio id="audio" preload="none"></audio>
+
+  <script src="vendor/hls.min.js"></script>
+  <script src="fallback-stations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

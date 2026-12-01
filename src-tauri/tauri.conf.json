@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Türk Radyoları",
+  "version": "1.0.0",
+  "identifier": "com.turkradyolari.app",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Türk Radyoları",
+        "width": 1000,
+        "height": 720,
+        "minWidth": 480,
+        "minHeight": 420,
+        "backgroundColor": "#bde0fe",
+        "theme": "Light"
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Music",
+    "shortDescription": "Türkiye radyolarını dinleyin"
+  }
+}

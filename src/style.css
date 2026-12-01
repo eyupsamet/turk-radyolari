@@ -1,0 +1,133 @@
+/* Palet: https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff */
+:root {
+  --thistle: #cdb4db;
+  --pink-light: #ffc8dd;
+  --pink: #ffafcc;
+  --blue-light: #bde0fe;
+  --blue: #a2d2ff;
+
+  --text: #3b2f52;          /* koyu mor: paletle uyumlu, okunaklı */
+  --muted: #6e6285;
+  --card: rgba(255, 255, 255, 0.62);
+  --card-hover: rgba(255, 255, 255, 0.85);
+  --border: rgba(59, 47, 82, 0.10);
+  --accent-strong: #e8618f; /* yıldız / canlı noktası için koyulaştırılmış pembe */
+}
+* { box-sizing: border-box; }
+html {
+  min-height: 100%;
+  background: linear-gradient(160deg, var(--blue-light) 0%, var(--thistle) 55%, var(--pink-light) 100%) fixed;
+}
+body {
+  margin: 0; min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  padding-bottom: 100px;
+  -webkit-user-select: none; user-select: none;
+}
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  padding: 16px 20px;
+  background: rgba(189, 224, 254, 0.75);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  font-size: 24px; background: linear-gradient(135deg, var(--pink), var(--thistle));
+  box-shadow: 0 4px 12px rgba(205, 180, 219, 0.6);
+}
+h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+#search {
+  flex: 1; max-width: 420px; min-width: 200px;
+  padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.8); color: var(--text);
+  font-size: 15px; outline: none; -webkit-user-select: text; user-select: text;
+}
+#search::placeholder { color: var(--muted); }
+#search:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 175, 204, 0.45); }
+
+.tabs { display: flex; gap: 8px; padding: 14px 20px 4px; overflow-x: auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.tabs button:hover { background: var(--card-hover); }
+.tabs button.active { background: var(--blue); border-color: var(--blue); font-weight: 600; }
+
+main { padding: 12px 20px; }
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.station {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 14px;
+  background: var(--card); border: 1px solid transparent;
+  cursor: pointer; transition: background .15s, transform .15s;
+}
+.station:hover { background: var(--card-hover); transform: translateY(-1px); }
+.station.playing { background: var(--pink-light); border-color: var(--pink); }
+.st-logo {
+  width: 48px; height: 48px; border-radius: 12px; flex: none;
+  background: linear-gradient(135deg, var(--blue), var(--thistle));
+  display: grid; place-items: center; font-weight: 700; color: #fff; overflow: hidden;
+}
+.st-logo img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.st-text { min-width: 0; flex: 1; }
+.st-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-meta { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.st-fav { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px; }
+.st-fav.on { color: var(--accent-strong); }
+.empty { color: var(--muted); text-align: center; padding: 40px; }
+
+.player {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(59, 47, 82, 0.15);
+}
+.p-logo { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: var(--blue-light); flex: none; }
+.p-logo:not([src]), .p-logo[src=""] { visibility: hidden; }
+.p-info { flex: 1; min-width: 0; }
+.p-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-status { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.p-status.live::before { content: "● "; color: var(--accent-strong); }
+.p-btn { background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; }
+.p-btn.on { color: var(--accent-strong); }
+.p-btn.play {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--thistle));
+  color: var(--text); font-size: 18px;
+  box-shadow: 0 4px 12px rgba(255, 175, 204, 0.6);
+}
+.p-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.p-vol { width: 110px; accent-color: var(--pink); }
+
+/* Ekran dışındaki kartların çizimini atla (uzun listelerde akıcı kaydırma) */
+.station { content-visibility: auto; contain-intrinsic-size: auto 70px; }
+
+/* ---- Pencere çerçevesi ---- */
+/* macOS: başlık çubuğu şeffaf; trafik ışıkları başlığın solunda, onlara yer aç */
+.mac .top { padding-left: 92px; min-height: 76px; }
+/* Windows: sistem çerçevesi yok; kendi pastel düğmelerimiz */
+.win-controls { display: none; }
+.windows .top { padding-right: 8px; }
+.windows .win-controls { display: flex; gap: 4px; align-self: flex-start; margin: -8px 0 0 4px; }
+.win-controls button {
+  width: 40px; height: 30px; border: none; border-radius: 8px; cursor: pointer;
+  background: transparent; color: var(--text); display: grid; place-items: center;
+}
+.win-controls svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.win-controls button:hover { background: rgba(255, 255, 255, 0.6); }
+.win-controls button.close:hover { background: var(--pink); }
+.top h1, .top .sub, .brand { cursor: default; }
