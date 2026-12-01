@@ -6,6 +6,12 @@ Radyo listesi ve yayın adresleri açık [Radio Browser](https://www.radio-brows
 her açılışta güncel olarak çekilir (yaklaşık 700+ çalışan istasyon). İnternet veya API erişilemezse
 `src/fallback-stations.js` içindeki 60 popüler istasyonluk yedek liste kullanılır.
 
+## İndir
+En son sürüm: **[Releases sayfası](https://github.com/eyupsamet/turk-radyolari/releases/latest)**
+
+- **macOS** (Apple Silicon ve Intel): `.dmg` dosyasını indirip uygulamayı Uygulamalar klasörüne sürükleyin.
+- **Windows 10/11**: `*-setup.exe` dosyasını indirip çalıştırın (alternatif: `.msi`).
+
 ## Özellikler
 - Arama, kategoriler (Pop, Türkü, Arabesk, Rock, Slow, Sanat, Haber, Dini, Jazz…)
 - Favoriler, ses seviyesi ve son dinlenen radyo hatırlanır
@@ -49,9 +55,8 @@ npm run build    # kurulum paketini üret
 - macOS: `src-tauri/target/release/bundle/macos/Türk Radyoları.app` ve `bundle/dmg/*.dmg`
 - Windows: `src-tauri/target/release/bundle/nsis/*-setup.exe` ve `bundle/msi/*.msi`
 
-Windows paketi Windows üzerinde derlenmelidir. Alternatif olarak proje GitHub'a yüklenirse
-`.github/workflows/build.yml` hem macOS hem Windows paketlerini otomatik üretir
-(Actions sekmesinden "Run workflow" ya da `v1.0.0` gibi bir etiket gönderin).
+Windows paketi Windows üzerinde derlenmelidir. `v1.0.1` gibi bir etiket gönderildiğinde
+`.github/workflows/build.yml` hem macOS (universal) hem Windows paketlerini derleyip GitHub Releases'e yükler.
 
 ## Not
 Uygulama imzasız olduğu için macOS ilk açılışta uyarı verebilir: Finder'da uygulamaya sağ tıklayıp
@@ -63,3 +68,6 @@ Uygulama imzasız olduğu için macOS ilk açılışta uyarı verebilir: Finder'
 ```bash
 open --env RADIO_DEBUG=1 --stderr /tmp/radyo.log "src-tauri/target/release/bundle/macos/Türk Radyoları.app"
 ```
+
+## Lisans
+MIT — ayrıntılar için [LICENSE](LICENSE).
